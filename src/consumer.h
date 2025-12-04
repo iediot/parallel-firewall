@@ -3,6 +3,7 @@
 #ifndef __SO_CONSUMER_H__
 #define __SO_CONSUMER_H__
 
+#include <pthread.h>
 #include "ring_buffer.h"
 #include "packet.h"
 
@@ -10,6 +11,10 @@ typedef struct so_consumer_ctx_t {
 	struct so_ring_buffer_t *producer_rb;
 
     /* TODO: add synchronization primitives for timestamp ordering */
+	int out_fd;
+	unsigned long *next_timestamp;
+	pthread_mutex_t *write_mutex;
+	pthread_cond_t *write_cond;
 } so_consumer_ctx_t;
 
 int create_consumers(pthread_t *tids,

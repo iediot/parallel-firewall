@@ -3,6 +3,8 @@
 #ifndef __SO_RINGBUFFER_H__
 #define __SO_RINGBUFFER_H__
 
+#include <pthread.h>
+#include <stddef.h>
 #include <sys/types.h>
 #include <string.h>
 
@@ -16,6 +18,10 @@ typedef struct so_ring_buffer_t {
 	size_t cap;
 
 	/* TODO: Add syncronization primitives */
+	pthread_mutex_t mutex;
+	pthread_cond_t not_empty;
+	pthread_cond_t not_full;
+	int stop;
 } so_ring_buffer_t;
 
 int     ring_buffer_init(so_ring_buffer_t *rb, size_t cap);
