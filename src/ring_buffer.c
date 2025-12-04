@@ -6,8 +6,6 @@
 
 #include "ring_buffer.h"
 
-#define SET_ZERO(var) ((var) = 0)
-
 static size_t rb_wrap(size_t pos, size_t cap, size_t amount)
 {
 	size_t v = pos + amount;
